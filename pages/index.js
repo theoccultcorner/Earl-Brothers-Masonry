@@ -33,7 +33,7 @@ export default function Home() {
       description="Santa Maria masonry contractors for brick, stone veneer, block and retaining walls, outdoor fireplaces and brick paving across California's Central Coast. Request an estimate."
       preloadHero />
     <a className="skip" href="#main">Skip to content</a>
-    <header className="header">
+    <header className="header home-header">
       <div className="wrap header-inner">
         <a className="brand" href="/" aria-label="Earl Brothers Masonry home">
           <img className="mark" src="/mark.svg" width="44" height="44" alt="" />
@@ -50,13 +50,14 @@ export default function Home() {
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">Santa Maria · California Central Coast</p>
-            <h1 id="hero-title">Brick, block<br />&amp; stonework.</h1>
+            <h1 id="hero-title">Crafted in<br />brick, block<br /><em>&amp; stone.</em></h1>
             <p>Your Santa Maria masonry team for brick and stonework, retaining walls and outdoor fireplaces across California's Central Coast.</p>
             <div className="actions">
               <a className="button" href="#estimate">Request an estimate <span aria-hidden="true">↗</span></a>
               <a className="text-link" href="#work">See our work <span aria-hidden="true">↓</span></a>
             </div>
           </div>
+          <div className="hero-photo-caption"><span className="hero-photo-index">01</span><span>REAL PROJECTS<br /><strong>California Central Coast</strong></span></div>
         </div>
       </section>
       <div className="proof"><div className="wrap proof-inner">
@@ -66,25 +67,26 @@ export default function Home() {
       </div></div>
       <section className="wrap section" id="services">
         <p className="eyebrow">01 / Services</p>
-        <h2>What we build</h2>
+        <div className="section-heading"><h2>Craftsmanship in<br />every detail.</h2><p>Explore our masonry services for homes and outdoor spaces, from stone finishes to retaining walls and gathering places.</p></div>
         <div className="grid">
-          {services.map(({ number, title, summary, slug }) => <article className="service" key={number}>
+          {services.map(({ number, title, summary, slug, photo }) => <article className="service" key={number}>
+            <a className="service-photo" href={`/${slug}`} tabIndex={-1} aria-hidden="true"><img src={`/img/bg${photo.number}-960.webp`} srcSet={`/img/bg${photo.number}-480.webp 480w, /img/bg${photo.number}-960.webp 960w`} sizes="(max-width: 700px) calc(100vw - 36px), 32vw" width="960" height="720" loading="lazy" decoding="async" alt="" /></a>
+            <div className="service-copy">
             <span className="service-number">{number}</span><h3>{title}</h3><p>{summary}</p>
-            <a className="text-link service-link" href={`/${slug}`}>Explore {title.toLowerCase()} <span aria-hidden="true">↗</span></a>
+            <a className="text-link service-link" href={`/${slug}`}>Explore {title.toLowerCase()} <span aria-hidden="true">↗</span></a></div>
           </article>)}
         </div>
       </section>
       <section className="work section" id="work"><div className="wrap">
         <p className="eyebrow">02 / Project gallery</p>
-        <h2>See the work up close</h2>
-        <p className="intro">Explore completed details and in-progress builds from our crew.</p>
-        <div className="grid">{projects.slice(0, 3).map(project => <Project key={project[0]} project={project} />)}</div>
+        <div className="section-heading"><h2>Built to be seen.</h2><p>Explore completed details and in-progress builds from our crew. Real masonry, real projects.</p></div>
+        <div className="grid featured-projects">{projects.slice(0, 3).map(project => <Project key={project[0]} project={project} />)}</div>
         <details><summary>View 8 more project photos</summary>
           <div className="grid gallery-more">{projects.slice(3).map(project => <Project key={project[0]} project={project} />)}</div>
         </details>
       </div></section>
       <section className="wrap section about" id="about">
-        <div><p className="eyebrow">03 / About the crew</p><h2>Rooted in Santa Maria</h2></div>
+        <div><p className="eyebrow">03 / About the crew</p><h2>Local roots.<br />Lasting work.</h2></div>
         <div className="about-copy">
           <p>Earl Brothers Masonry was founded by three Santa Maria locals with 20 years of masonry experience. We work with brick, block and stone across California’s Central Coast.</p>
           <p>Tell us what you’re planning and where the work will take place. We’ll talk through the scope, materials and next steps for your estimate.</p>
@@ -92,7 +94,7 @@ export default function Home() {
         </div>
       </section>
       <section className="estimate section" id="estimate"><div className="wrap about">
-        <div><p className="eyebrow">04 / Estimates</p><h2>Tell us about your project.</h2><p className="intro">Include your project location, what you’d like built and any photos or approximate dimensions you have. Ask us about a free brickwork estimate.</p></div>
+        <div><p className="eyebrow">04 / Estimates</p><h2>Let’s build<br />something lasting.</h2><p className="intro">Include your project location, what you’d like built and any photos or approximate dimensions you have. Ask us about a free brickwork estimate.</p></div>
         <div className="contact">
           <a className="button" href={`mailto:${email}?subject=Masonry%20estimate%20request&body=Project%20location%3A%0AWhat%20I%E2%80%99d%20like%20built%3A%0AApproximate%20dimensions%3A%0APreferred%20timeline%3A%0ABest%20number%20to%20reach%20me%3A%0A`}>Email for an estimate <span aria-hidden="true">↗</span></a>
           <a className="text-link" href={phone}>Call (805) 863-7747</a>
