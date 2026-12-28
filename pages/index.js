@@ -1,14 +1,9 @@
-import Head from "next/head";
+import SeoHead from "../lib/SeoHead";
+import { services } from "../lib/site";
 
 const phone = "tel:+18058637747";
 const email = "earlbrothersmasonry@gmail.com";
 const instagram = "https://www.instagram.com/earlbrothersmasonry";
-
-const services = [
-  ["01", "Brick & stonework", "Brick, stone veneer, chimneys and architectural details that suit the character of your property."],
-  ["02", "Block & retaining walls", "Block walls, retaining walls and masonry stairs for outdoor spaces with changes in grade."],
-  ["03", "Outdoor masonry", "Brick paving, stone fire pits, outdoor fireplaces and built-in barbecues."]
-];
 
 const projects = [
   [9, "Outdoor fireplace", "Stucco fireplace with a chimney and raised hearth"],
@@ -27,21 +22,16 @@ const projects = [
 function Project({ project }) {
   const [number, title, alt] = project;
   return <figure className="project">
-    <img src={`/img/bg${number}.jpg`} alt={alt} loading="lazy" decoding="async" />
+    <img src={`/img/bg${number}-960.webp`} srcSet={`/img/bg${number}-480.webp 480w, /img/bg${number}-960.webp ${number === 7 ? 799 : 960}w`} sizes="(max-width: 460px) calc(100vw - 36px), (max-width: 760px) 50vw, 380px" alt={alt} width="960" height="720" loading="lazy" decoding="async" />
     <figcaption>{title}</figcaption>
   </figure>;
 }
 
 export default function Home() {
   return <>
-    <Head>
-      <title>Earl Brothers Masonry | Santa Maria & Central Coast</title>
-      <meta name="description" content="Santa Maria masonry contractors serving California's Central Coast. Explore our brick, block and stone projects and contact Earl Brothers Masonry for an estimate." />
-      <meta property="og:title" content="Earl Brothers Masonry | Santa Maria & Central Coast" />
-      <meta property="og:description" content="Brick, block and stone masonry by a Santa Maria crew with 20 years of experience." />
-      <meta property="og:type" content="website" />
-      <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-    </Head>
+    <SeoHead title="Masonry Contractor in Santa Maria, CA | Earl Brothers Masonry"
+      description="Santa Maria masonry contractors for brick, stone veneer, block and retaining walls, outdoor fireplaces and brick paving across California's Central Coast. Request an estimate."
+      preloadHero />
     <a className="skip" href="#main">Skip to content</a>
     <header className="header">
       <div className="wrap header-inner">
@@ -61,7 +51,7 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">Santa Maria · California Central Coast</p>
             <h1 id="hero-title">Brick, block<br />&amp; stonework.</h1>
-            <p>From retaining walls to outdoor fireplaces, we build masonry that fits your property and how you use it.</p>
+            <p>Your Santa Maria masonry team for brick and stonework, retaining walls and outdoor fireplaces across California's Central Coast.</p>
             <div className="actions">
               <a className="button" href="#estimate">Request an estimate <span aria-hidden="true">↗</span></a>
               <a className="text-link" href="#work">See our work <span aria-hidden="true">↓</span></a>
@@ -78,8 +68,9 @@ export default function Home() {
         <p className="eyebrow">01 / Services</p>
         <h2>What we build</h2>
         <div className="grid">
-          {services.map(([number, title, description]) => <article className="service" key={number}>
-            <span className="service-number">{number}</span><h3>{title}</h3><p>{description}</p>
+          {services.map(({ number, title, summary, slug }) => <article className="service" key={number}>
+            <span className="service-number">{number}</span><h3>{title}</h3><p>{summary}</p>
+            <a className="text-link service-link" href={`/${slug}`}>Explore {title.toLowerCase()} <span aria-hidden="true">↗</span></a>
           </article>)}
         </div>
       </section>
@@ -109,7 +100,7 @@ export default function Home() {
         </div>
       </div></section>
     </main>
-    <a className="call-widget" href={phone} aria-label="Call Earl Brothers Masonry at (805) 863-7747">
+    <a className="call-widget" href={phone} aria-label="Call now: Earl Brothers Masonry at (805) 863-7747">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1l-2.2 2.2Z" />
       </svg>
